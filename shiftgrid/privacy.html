@@ -24,12 +24,13 @@
     <p class="lang"><a href="#en">English version below</a></p>
 
     <h1>ShiftGrid Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
-    <p><em>Son güncelleme: 16 Kasım 2026 · Uygulama sürümü 1.1.0 ve sonrası</em></p>
+    <p><em>Son güncelleme: 22 Kasım 2026 · Uygulama sürümü 1.2.0 ve sonrası</em></p>
 
     <div class="highlight">
         <strong>Özet:</strong> Vardiyaların, çalışma saatlerin, ücret bilgilerin ve ayarların yalnızca kendi telefonunda saklanır; bize gönderilmez.
         ShiftGrid'de hesap yoktur, reklam ve takip aracı yoktur, verilerin satılmaz. Nöbet listesinin fotoğrafı telefonunda okunur ve hiçbir yere gönderilmez.
         Tek istisna, PRO satın alımlarını doğrulamak için kullanılan RevenueCat hizmetidir (aşağıda 4. bölüm).
+        Yedek dosyası, aile paylaşımı ve takvim eşitlemesi yalnızca sen başlatırsan çalışır ve bize ulaşmaz (2a. bölüm).
     </div>
 
     <h2>1. Veri sorumlusu</h2>
@@ -38,14 +39,21 @@
     <strong>İletişim ve başvuru:</strong> <a href="mailto:support.shiftgrid.app@gmail.com">support.shiftgrid.app@gmail.com</a></p>
 
     <h2>2. Telefonunda kalan veriler (bize ulaşmaz)</h2>
-    <p>Takvime girdiğin vardiyalar, vardiya saatleri, ücret ve çalışma düzeni bilgileri (maaş, haftalık süre, zam oranları), vardiya döngüsü, alarm ayarları, tema ve dil tercihleri uygulamanın telefonundaki özel depolama alanında (AsyncStorage ve ana ekran widget'ı depolaması) tutulur.
-    Bu alan işletim sisteminin uygulama korumasıyla (sandbox) korunur; ShiftGrid ayrıca şifreleme eklemez. Bu veriler hiçbir sunucuya yedeklenmez veya gönderilmez, biz bunlara erişemeyiz.
+    <p>Takvime girdiğin vardiyalar, vardiya saatleri, gün notları, izin türleri ve takas notları, izin defteri, ücret ve çalışma düzeni bilgileri (maaş, haftalık süre, zam oranları, ek kalemler, bordrodaki fazla mesai), vardiya döngüsü, alarm ayarları, tema ve dil tercihleri uygulamanın telefonundaki özel depolama alanında (AsyncStorage ve ana ekran widget'ı depolaması) tutulur.
+    Bu alan işletim sisteminin uygulama korumasıyla (sandbox) korunur; ShiftGrid ayrıca şifreleme eklemez. ShiftGrid bu verileri hiçbir sunucuya göndermez, biz bunlara erişemeyiz.
     Uygulamayı sildiğinde bu veriler işletim sistemi tarafından silinir.</p>
+
+    <h2>2a. Senin başlattığın paylaşımlar (bize ulaşmaz)</h2>
+    <ul>
+        <li><strong>Yedekle &amp; geri yükle:</strong> "Yedek oluştur" dediğinde yukarıdaki verilerin (PRO durumu hariç) bir kopyası telefonunda bir dosyaya yazılır ve paylaşım menüsü açılır. Dosyayı nereye göndereceğine (Drive, e-posta, başka bir uygulama) sen karar verirsin; o hizmetin kendi gizlilik koşulları geçerlidir. Dosya şifrelenmez; içinde vardiyaların, ücret bilgilerin ve (aktardıysan) nöbet listesindeki iş arkadaşlarının adları bulunabilir, bu yüzden güvendiğin bir yerde sakla. ShiftGrid dosyayı kendiliğinden hiçbir yere göndermez.</li>
+        <li><strong>Aile ile paylaş:</strong> "ShiftGrid kullanan biriyle" seçeneği, bu aydan itibaren vardiyalarını ve paylaşırken yazdığın adı içeren bir bağlantı (<code>shiftgrid://</code>) ve QR kodu üretir. Bağlantı hiçbir sunucudan geçmez; yalnızca senin gönderdiğin kişiye (WhatsApp, mesaj, dosya) ulaşır ve onun telefonunda ShiftGrid'de açılır. Sana gönderilen bir paylaşımı açtığında da o kişinin vardiyaları yalnızca senin telefonunda saklanır.</li>
+        <li><strong>Ortak takvime eşitle (takvim izni):</strong> Açarsan ShiftGrid, telefonundaki takvim listesini okuyup senin seçtiğin takvime vardiyalarını etkinlik olarak yazar ve günceller. Başka etkinliklerini okumaz ya da değiştirmez. Takvimin Google Takvim gibi bir hesaba bağlıysa etkinlikler o hesabın kendi eşitlemesiyle taşınır; ShiftGrid'in kendisi bir şey göndermez.</li>
+    </ul>
 
     <h2>3. Listeden aktar (fotoğraf, Excel, CSV)</h2>
     <ul>
         <li>Nöbet listesinin fotoğrafını çektiğinde veya seçtiğinde yazı, <strong>telefonunun üzerinde</strong> okunur: Android'de uygulamanın içine gömülü Google ML Kit metin tanıma modeli (internet bağlantısı gerekmez), iOS'ta Apple'ın cihaz üzerindeki metin tanıma altyapısı kullanılır. Fotoğraf ve listedeki bilgiler bize veya başka bir sunucuya gönderilmez.</li>
-        <li>Listede iş arkadaşlarının adları bulunabilir. Bu adlar yalnızca sen "ben bu satırım" diye seçim yapabilesin diye ekranda geçici olarak gösterilir; <strong>kaydedilmez</strong>. Takvime yalnızca senin satırından çıkan vardiyalar yazılır.</li>
+        <li>Listede iş arkadaşlarının adları bulunabilir. Takvimine yalnızca senin satırından çıkan vardiyalar yazılır. <strong>"Kimlerle nöbetteyim" (1.2.0):</strong> o gün kimlerle çalıştığını gösterebilmek için aktardığın listedeki iş arkadaşlarının adları ve o ayki vardiya türleri (gündüz, gece, izin…) yalnızca <strong>telefonunda</strong> saklanır; hiçbir yere gönderilmez, aile paylaşımına girmez (yedek dosyasına girer). Bu bilgileri, iş yerinde zaten paylaşılan nöbet listesini kendi planlaman için kullanırsın; listeyi başkalarıyla paylaşırken iş yerinin kurallarına uymak senin sorumluluğundadır.</li>
         <li>Bir sonraki aktarımı kolaylaştırmak için telefonunda yalnızca şunlar saklanır: senin seçtiğin satırın adı, listedeki kısaltmaların karşılıkları (ör. "S" = gündüz), okunuşunu düzelttiğin kodlar (ör. "7:30-…" → "7:30-16") ve okunamayan hücreleri hangi kodla doldurduğunun sayısı. Bunlar hiçbir yere gönderilmez; "Listeden aktar &gt; Kayıtlı kısaltmalar" ekranından silebilirsin.</li>
         <li>Fotoğraf ya da dosyanın uygulamanın geçici klasörüne alınan kopyası aktarım bitince veya pencere kapanınca silinir. Telefonundaki galeride bulunan asıl fotoğrafa dokunulmaz.</li>
         <li>Android'deki metin tanıma kütüphanesi Google ML Kit'tir. Google, bu kütüphanenin çalışması ve iyileştirilmesi için görüntü içeriği <em>içermeyen</em> teknik kullanım ve tanılama bilgileri (ör. cihaz ve hizmet performansı) toplayabilir. Ayrıntı: <a href="https://developers.google.com/ml-kit/terms">ML Kit koşulları</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
@@ -72,7 +80,8 @@
     <ul>
         <li><strong>Kamera:</strong> yalnızca "Listeden aktar"da nöbet listesinin fotoğrafını çekmek için, sen düğmeye bastığında.</li>
         <li><strong>Fotoğraflar / dosyalar:</strong> sistemin seçici penceresiyle yalnızca senin seçtiğin tek fotoğraf veya dosya okunur; galerinin tamamına erişilmez.</li>
-        <li><strong>Bildirimler:</strong> vardiya alarmları ve akşam özeti telefonunda oluşturulur, dışarı gönderilmez.</li>
+        <li><strong>Bildirimler:</strong> vardiya alarmları, akşam özeti ve (açarsan) ayda bir yedek hatırlatması telefonunda oluşturulur, dışarı gönderilmez.</li>
+        <li><strong>Takvim (READ_CALENDAR, WRITE_CALENDAR):</strong> yalnızca "Ortak takvime eşitle"yi açarsan, seçtiğin takvime vardiyalarını yazmak için (2a. bölüm).</li>
         <li><strong>Tam zamanlı alarm (USE_EXACT_ALARM, SCHEDULE_EXACT_ALARM) ve tam ekran bildirim (USE_FULL_SCREEN_INTENT):</strong> Akıllı alarmın, kilit ekranında bile tam vaktinde çalıp tam ekran gösterilebilmesi için.</li>
         <li><strong>Açılışta çalışma (RECEIVE_BOOT_COMPLETED), titreşim, uyanık tutma:</strong> telefon yeniden başladığında alarmları geri kurmak ve alarmın uyku modunda da çalması için.</li>
         <li><strong>İnternet ve faturalandırma:</strong> yalnızca satın alma doğrulaması (RevenueCat, mağaza) için.</li>
@@ -94,7 +103,7 @@
     <hr id="en">
 
     <h1>ShiftGrid Privacy Policy</h1>
-    <p><em>Last updated: November 16, 2026 · App version 1.1.0 and later</em></p>
+    <p><em>Last updated: November 22, 2026 · App version 1.2.0 and later</em></p>
 
     <div class="highlight">
         <strong>Summary:</strong> Your shifts, work hours, pay settings and preferences are stored only on your phone and are never sent to us. ShiftGrid has no accounts, no ads and no tracking, and never sells your data. Roster photos are read on your phone and never uploaded. The only exception is RevenueCat, used to verify PRO purchases (section 4).
@@ -104,12 +113,19 @@
     <p>Emre Usul, developer of ShiftGrid. Contact: <a href="mailto:support.shiftgrid.app@gmail.com">support.shiftgrid.app@gmail.com</a></p>
 
     <h2>2. Data that stays on your phone</h2>
-    <p>Shifts, shift hours, pay and work-pattern settings, shift cycles, alarm settings and preferences are kept in the app's private storage on your device (AsyncStorage and home-screen widget storage), protected by the operating system's app sandbox. ShiftGrid does not add its own encryption, does not back this data up to any server and cannot access it. Uninstalling the app erases it.</p>
+    <p>Shifts, shift hours, pay and work-pattern settings, shift cycles, alarm settings and preferences are kept in the app's private storage on your device (AsyncStorage and home-screen widget storage), protected by the operating system's app sandbox. This includes day notes, leave types and swap notes, the leave book, extra pay items and payslip overtime. ShiftGrid does not add its own encryption, never sends this data to any server and cannot access it. Uninstalling the app erases it.</p>
+
+    <h2>2a. Sharing you start (never reaches us)</h2>
+    <ul>
+        <li><strong>Back up &amp; restore:</strong> "Create backup" writes a copy of the data above (except PRO status) to a file on your phone and opens the share menu; you choose where it goes (Drive, email, another app) and that service's terms apply. The file is not encrypted and may include your shifts, pay settings and, if you imported a roster, co-workers' names, so keep it somewhere you trust. ShiftGrid never sends it anywhere by itself.</li>
+        <li><strong>Share with family:</strong> "With someone who uses ShiftGrid" creates a link (<code>shiftgrid://</code>) and QR code containing your shifts from this month on and the name you enter. It never passes through a server; it only reaches the person you send it to and opens in ShiftGrid on their phone. Shifts someone shares with you are stored only on your phone.</li>
+        <li><strong>Sync to a shared calendar (calendar permission):</strong> if you turn it on, ShiftGrid reads your list of calendars and writes and updates your shifts as events in the calendar you pick. It does not read or change your other events. If that calendar is linked to an account such as Google Calendar, the events travel through that account's own sync; ShiftGrid itself sends nothing.</li>
+    </ul>
 
     <h2>3. Import from roster (photo, Excel, CSV)</h2>
     <ul>
         <li>Text in a roster photo is recognised <strong>on your device</strong> (Google ML Kit model bundled inside the app on Android, no internet needed; Apple's on-device text recognition on iOS). The photo and its contents are never sent to us or any other server.</li>
-        <li>Co-workers' names that appear in the roster are shown temporarily so you can pick your own row and are <strong>not saved</strong>. Only the shifts from your row are written to your calendar.</li>
+        <li>Only the shifts from your row are written to your calendar. <strong>"Who I'm on shift with" (1.2.0):</strong> to show who works with you each day, co-workers' names from the roster you import and their shift types for that month (day, night, off…) are stored <strong>only on your phone</strong>; they are never sent anywhere and are not included in family sharing (they are included in backup files).</li>
         <li>To make the next import easier, only the following is stored on your phone: the name of the row you picked, what each roster code means (e.g. "D" = day), codes whose reading you corrected (e.g. "7:30-…" → "7:30-16") and a count of which code you used to fill unreadable cells. None of this is sent anywhere; you can delete it under "Import &gt; Saved codes".</li>
         <li>The temporary copy of the photo or file is deleted when the import finishes or the window is closed. The original in your gallery is untouched.</li>
         <li>On Android, Google may collect technical usage and diagnostic information (not image content) to operate and improve ML Kit. See the <a href="https://developers.google.com/ml-kit/terms">ML Kit terms</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
@@ -123,7 +139,7 @@
     <p>No advertising networks, analytics or tracking SDKs, profiling, location, contacts or microphone access. The one-time anonymous install notice sent by versions up to 1.0.8 was stopped on November 14, 2026 and removed from version 1.1.0.</p>
 
     <h2>6. Permissions</h2>
-    <p>Camera (only when you take a roster photo), photos/files (only the single item you pick via the system picker), notifications, exact alarms and full-screen notifications (so shift alarms ring on time, even on the lock screen), run at startup, vibration and wake lock (to restore and fire alarms), internet and billing (purchase verification only).</p>
+    <p>Camera (only when you take a roster photo), photos/files (only the single item you pick via the system picker), calendar (only if you turn on calendar sync), notifications, exact alarms and full-screen notifications (so shift alarms ring on time, even on the lock screen), run at startup, vibration and wake lock (to restore and fire alarms), internet and billing (purchase verification only).</p>
 
     <h2>7. Retention and your rights</h2>
     <p>On-device data stays until you delete it or uninstall the app. RevenueCat purchase records are kept as long as needed to verify purchases and as required by store and tax rules. You can ask for access, correction or deletion by email (include your purchase date and store order number so we can find the anonymous ID). Turkish users have the rights listed in Article 11 of Law No. 6698 (KVKK); see the Turkish text above.</p>
