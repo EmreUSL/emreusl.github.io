@@ -28,8 +28,8 @@
 
     <div class="highlight">
         <strong>Özet:</strong> Vardiyaların, çalışma saatlerin, ücret bilgilerin ve ayarların yalnızca kendi telefonunda saklanır; bize gönderilmez.
-        ShiftGrid'de hesap yoktur, reklam ve takip aracı yoktur, verilerin satılmaz. Nöbet listesinin fotoğrafı, izin verirsen yapay zekâyla okunmak üzere gönderilir ve saklanmaz; izin vermezsen yalnızca telefonunda okunur (3. bölüm).
-        Bunun dışındaki tek istisna, PRO satın alımlarını doğrulamak için kullanılan RevenueCat hizmetidir (aşağıda 4. bölüm).
+        ShiftGrid'de hesap ve reklam yoktur, seni uygulamalar arasında takip etmeyiz, verilerin satılmaz. Nöbet listesinin fotoğrafı, izin verirsen yapay zekâyla okunmak üzere gönderilir ve saklanmaz; izin vermezsen yalnızca telefonunda okunur (3. bölüm).
+        PRO satın alımları RevenueCat hizmetiyle doğrulanır (4. bölüm). 1.3.3 sürümünden itibaren, AB, Birleşik Krallık ve İsviçre dışında, uygulamanın kaç kişi tarafından kurulup kullanıldığını ölçmek için adınla eşleşmeyen kullanım istatistiği toplanır (Firebase, 4a. bölüm).
         Yedek dosyası, aile paylaşımı ve takvim eşitlemesi yalnızca sen başlatırsan çalışır ve bize ulaşmaz (2a. bölüm).
     </div>
 
@@ -53,6 +53,7 @@
     <h2>3. Listeden aktar (fotoğraf, Excel, CSV)</h2>
     <ul>
         <li><strong>Yapay zekâyla okuma (izin verdiysen, Android 1.3.1 ve sonrası):</strong> Uygulama ilk açılışta bir kez "Listeni yapay zekâ okusun mu?" diye sorar. "İzin ver" dersen, Listeden aktar'da çektiğin ya da seçtiğin fotoğraf, yalnızca vardiyaları okumak için şifreli bağlantıyla aracı sunucumuza (Cloudflare, Inc. altyapısı) ve oradan Anthropic PBC'nin Claude yapay zekâ modeline gönderilir. Geriye yalnızca okunan tablo döner. Fotoğraf ve okunan tablo bizim sunucumuzda kaydedilmez; Anthropic, API üzerinden gönderilen içeriği yapay zekâ eğitiminde kullanmaz ve kendi koşullarındaki kısa süre sonunda siler (<a href="https://www.anthropic.com/legal/privacy">Anthropic gizlilik politikası</a>). Kullanım sınırını sayabilmek için yalnızca rastgele, anonim uygulama kimliğin ve bu kimliğin okuma sayısı tutulur (ücretsizde toplam 2 okuma için süresiz, PRO'da aylık sayaç için 40 gün). Hukuki sebep: açık rıza (KVKK md. 5/1); veriler ABD'de işlendiği için yurt dışına aktarım da bu açık rızaya dayanır (KVKK md. 9). İzin vermediysen ya da bağlantı yoksa liste aşağıdaki gibi telefonunda okunur.</li>
+        <li><strong>Cihaz anahtarı (1.3.3 ve sonrası):</strong> Ücretsiz 2 okuma hakkının uygulamayı silip yeniden kurarak sıfırlanmasını önlemek için telefon, cihaza bağlı bir anahtar kullanır (Android'de işletim sisteminin bu uygulamaya verdiği kimlik, iOS'ta Keychain'de saklanan rastgele bir kimlik). Anahtar telefonda geri döndürülemez biçimde özetlenir (SHA-256); yalnızca bu özet, yapay zekâ okuma isteğiyle birlikte aracı sunucumuza gider ve yanında yalnızca okuma sayısı tutulur (süresiz). Özet adınla, e-postanla veya bir reklam kimliğiyle eşleştirilmez, sunucu kayıtlarına (log) yazılmaz; PRO kullanıcılarda tutulmaz. Hukuki sebep: açık rıza (yapay zekâ okumasına verdiğin izin, KVKK md. 5/1) ve hizmetin kötüye kullanımını önleme meşru menfaati (md. 5/2-f).</li>
         <li><strong>Telefonda okuma:</strong> Yazı <strong>telefonunun üzerinde</strong> okunur: Android'de uygulamanın içine gömülü Google ML Kit metin tanıma modeli (internet bağlantısı gerekmez), iOS'ta Apple'ın cihaz üzerindeki metin tanıma altyapısı kullanılır. Bu yolda fotoğraf ve listedeki bilgiler bize veya başka bir sunucuya gönderilmez.</li>
         <li>Listede iş arkadaşlarının adları bulunabilir. Takvimine yalnızca senin satırından çıkan vardiyalar yazılır. <strong>"Kimlerle nöbetteyim" (1.2.0):</strong> o gün kimlerle çalıştığını gösterebilmek için aktardığın listedeki iş arkadaşlarının adları ve o ayki vardiya türleri (gündüz, gece, izin…) yalnızca <strong>telefonunda</strong> saklanır; hiçbir yere gönderilmez, aile paylaşımına girmez (yedek dosyasına girer). Bu bilgileri, iş yerinde zaten paylaşılan nöbet listesini kendi planlaman için kullanırsın; listeyi başkalarıyla paylaşırken iş yerinin kurallarına uymak senin sorumluluğundadır.</li>
         <li>Bir sonraki aktarımı kolaylaştırmak için telefonunda yalnızca şunlar saklanır: senin seçtiğin satırın adı, listedeki kısaltmaların karşılıkları (ör. "S" = gündüz), okunuşunu düzelttiğin kodlar (ör. "7:30-…" → "7:30-16") ve okunamayan hücreleri hangi kodla doldurduğunun sayısı. Bunlar hiçbir yere gönderilmez; "Listeden aktar &gt; Kayıtlı kısaltmalar" ekranından silebilirsin.</li>
@@ -74,8 +75,20 @@
     RevenueCat'in gizlilik politikası: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
     Satın alma bilgileri ayrıca ilgili mağaza (Google veya Apple) tarafından kendi gizlilik politikalarına göre işlenir.</p>
 
+    <h2>4a. Kullanım ölçümü (Firebase Analytics, 1.3.3 ve sonrası)</h2>
+    <p>Uygulamanın kaç kişi tarafından kurulup kullanıldığını ve reklamlarımızın kuruluma dönüşüp dönüşmediğini ölçmek için Google LLC'nin (ABD) Firebase Analytics hizmeti kullanılır. ShiftGrid kendi olayını göndermez; yalnızca Firebase'in kendiliğinden tuttuğu kayıtlar gider:</p>
+    <ul>
+        <li>ilk açılış, oturum başlangıcı, uygulamada geçen süre, uygulama ve işletim sistemi güncellemesi, mağaza üzerinden yapılan satın alma olayı (ürün ve tutar);</li>
+        <li>rastgele üretilen bir uygulama örneği kimliği (uygulamayı silince yenilenir);</li>
+        <li>cihaz markası ve modeli, işletim sistemi ve uygulama sürümü, dil ve ülke/şehir düzeyinde kaba konum (bağlantı sırasındaki IP adresinden türetilir).</li>
+    </ul>
+    <p>Reklam kimliği (Android reklam kimliği, Apple IDFA) toplanmaz; Android'de reklam kimliği izni uygulamadan çıkarılmıştır. Bu veriler reklam kişiselleştirmesinde ve seni başka uygulama ya da sitelerde takip etmekte kullanılmaz, satılmaz. Adın, e-postan, vardiyaların, ücret bilgilerin ve listenin içeriği Firebase'e gönderilmez. Google Ads'e yalnızca reklamın bir kuruluma dönüşüp dönüşmediği bilgisi geçer.
+    Telefonunun bölge ayarı <strong>Avrupa Birliği, Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre</strong> ise ya da bölge belirlenemezse ölçüm hiç açılmaz.
+    Veriler Google'ın ABD'deki sunucularında işlenir; olay düzeyindeki veriler Google Analytics saklama ayarına göre en fazla 14 ay tutulur. Hukuki sebep: meşru menfaat (KVKK md. 5/2-f; uygulamanın kullanımını ve reklam harcamasının etkisini ölçmek).
+    Ayrıntı: <a href="https://firebase.google.com/support/privacy">Firebase gizlilik</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
+
     <h2>5. Kullanmadığımız şeyler</h2>
-    <p>ShiftGrid'de reklam ağı, analitik veya kullanıcı takibi yapan SDK, profil çıkarma, konum, rehber ve mikrofon erişimi yoktur. 1.0.8 ve önceki sürümlerde ilk açılışta gönderilen tek seferlik anonim kurulum bildirimi (cihaz markası/modeli, işletim sistemi, uygulama sürümü) 14 Kasım 2026'da durdurulmuş ve 1.1.0 sürümünden itibaren uygulamadan tamamen kaldırılmıştır.</p>
+    <p>ShiftGrid'de reklam ağı, reklam kimliği, uygulamalar arası takip, profil çıkarma, konum (GPS), rehber ve mikrofon erişimi yoktur. 1.3.3'ten itibaren kullanılan tek ölçüm aracı 4a. bölümdeki Firebase Analytics'tir. 1.0.8 ve önceki sürümlerde ilk açılışta gönderilen tek seferlik anonim kurulum bildirimi (cihaz markası/modeli, işletim sistemi, uygulama sürümü) 14 Kasım 2026'da durdurulmuş ve 1.1.0 sürümünden itibaren uygulamadan tamamen kaldırılmıştır.</p>
 
     <h2>6. Cihaz izinleri</h2>
     <ul>
@@ -85,11 +98,11 @@
         <li><strong>Takvim (READ_CALENDAR, WRITE_CALENDAR):</strong> yalnızca "Ortak takvime eşitle"yi açarsan, seçtiğin takvime vardiyalarını yazmak için (2a. bölüm).</li>
         <li><strong>Tam zamanlı alarm (USE_EXACT_ALARM, SCHEDULE_EXACT_ALARM) ve tam ekran bildirim (USE_FULL_SCREEN_INTENT):</strong> Akıllı alarmın, kilit ekranında bile tam vaktinde çalıp tam ekran gösterilebilmesi için.</li>
         <li><strong>Açılışta çalışma (RECEIVE_BOOT_COMPLETED), titreşim, uyanık tutma:</strong> telefon yeniden başladığında alarmları geri kurmak ve alarmın uyku modunda da çalması için.</li>
-        <li><strong>İnternet ve faturalandırma:</strong> yalnızca satın alma doğrulaması (RevenueCat, mağaza) için.</li>
+        <li><strong>İnternet ve faturalandırma:</strong> satın alma doğrulaması (RevenueCat, mağaza), izin verdiysen yapay zekâyla okuma ve (1.3.3'ten itibaren) kullanım ölçümü için.</li>
     </ul>
 
     <h2>7. Saklama süresi</h2>
-    <p>Telefonundaki veriler, sen silene ya da uygulamayı kaldırana kadar telefonunda kalır. RevenueCat'teki satın alma kayıtları, satın alımın doğrulanabilmesi ve mağaza/vergi mevzuatının gerektirdiği süre boyunca tutulur; silinmesini e-postayla isteyebilirsin (anonim kullanıcı kimliğini bulmamız için satın alma tarihini ve mağaza sipariş numarasını yazman yeterlidir).</p>
+    <p>Telefonundaki veriler, sen silene ya da uygulamayı kaldırana kadar telefonunda kalır. RevenueCat'teki satın alma kayıtları, satın alımın doğrulanabilmesi ve mağaza/vergi mevzuatının gerektirdiği süre boyunca tutulur; silinmesini e-postayla isteyebilirsin (anonim kullanıcı kimliğini bulmamız için satın alma tarihini ve mağaza sipariş numarasını yazman yeterlidir). Yapay zekâ okuma sayacı ve cihaz anahtarı özeti 3. bölümde, Firebase verileri 4a. bölümde yazılı süre boyunca tutulur.</p>
 
     <h2>8. KVKK md. 11 kapsamındaki hakların</h2>
     <p>Kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK md. 7 şartlarıyla silinmesini veya yok edilmesini ve bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğraman hâlinde zararın giderilmesini talep etme haklarına sahipsin.
@@ -107,7 +120,7 @@
     <p><em>Last updated: December 10, 2026 · App version 1.3.1 and later</em></p>
 
     <div class="highlight">
-        <strong>Summary:</strong> Your shifts, work hours, pay settings and preferences are stored only on your phone and are never sent to us. ShiftGrid has no accounts, no ads and no tracking, and never sells your data. Roster photos are sent for AI reading only if you allow it, and are not stored; otherwise they are read on your phone (section 3). The only other exception is RevenueCat, used to verify PRO purchases (section 4).
+        <strong>Summary:</strong> Your shifts, work hours, pay settings and preferences are stored only on your phone and are never sent to us. ShiftGrid has no accounts and no ads, does not track you across apps, and never sells your data. Roster photos are sent for AI reading only if you allow it, and are not stored; otherwise they are read on your phone (section 3). RevenueCat is used to verify PRO purchases (section 4). From version 1.3.3, outside the EU/EEA, the UK and Switzerland, usage statistics not linked to your name are collected with Firebase to measure installs and usage (section 4a).
     </div>
 
     <h2>1. Controller</h2>
@@ -126,6 +139,7 @@
     <h2>3. Import from roster (photo, Excel, CSV)</h2>
     <ul>
         <li><strong>AI reading (if you allow it, Android 1.3.1 and later):</strong> on first launch the app asks once whether AI may read your roster. If you choose "Allow", the photo you take or pick in Import is sent over an encrypted connection, only to read your shifts, to our relay server (on Cloudflare, Inc. infrastructure) and from there to Anthropic PBC's Claude AI model. Only the read table comes back. The photo and the result are not stored on our server; Anthropic does not use content sent through its API to train its models and deletes it after the short period set out in its terms (<a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a>). To count usage limits we keep only your random, anonymous app ID and its read count (indefinitely for the 2 free reads, 40 days for the PRO monthly counter). Legal basis: your consent; the data is processed in the USA and that transfer is also based on your consent. If you don't allow it, or you are offline, the roster is read on your phone as below.</li>
+        <li><strong>Device key (1.3.3 and later):</strong> to stop the 2 free reads from being reset by uninstalling and reinstalling, the app uses a key tied to the device (on Android the ID the system gives this app, on iOS a random ID kept in the Keychain). The key is hashed on your phone (SHA-256, not reversible); only the hash is sent with AI reading requests to our relay server, and only a read count is kept with it (indefinitely). The hash is not linked to your name, email or any advertising ID, is not written to server logs, and is not kept for PRO users. Legal basis: your consent to AI reading and our legitimate interest in preventing abuse of the service.</li>
         <li><strong>On-device reading:</strong> text is recognised <strong>on your device</strong> (Google ML Kit model bundled inside the app on Android, no internet needed; Apple's on-device text recognition on iOS). In this mode the photo and its contents are never sent to us or any other server.</li>
         <li>Only the shifts from your row are written to your calendar. <strong>"Who I'm on shift with" (1.2.0):</strong> to show who works with you each day, co-workers' names from the roster you import and their shift types for that month (day, night, off…) are stored <strong>only on your phone</strong>; they are never sent anywhere and are not included in family sharing (they are included in backup files).</li>
         <li>To make the next import easier, only the following is stored on your phone: the name of the row you picked, what each roster code means (e.g. "D" = day), codes whose reading you corrected (e.g. "7:30-…" → "7:30-16") and a count of which code you used to fill unreadable cells. None of this is sent anywhere; you can delete it under "Import &gt; Saved codes".</li>
@@ -137,14 +151,20 @@
     <h2>4. Purchases (RevenueCat)</h2>
     <p>Optional ShiftGrid PRO subscriptions and the lifetime purchase are processed by Google Play or the Apple App Store; we never receive your payment card details. To verify purchases and unlock PRO, ShiftGrid uses RevenueCat, Inc. (USA), which receives a randomly generated anonymous app user ID, your purchase records (product, price, date, store receipt, subscription status), basic device information (platform, OS and app version) and, like any network service, your IP address. This ID is not linked to your name or email. See <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 
+    <h2>4a. Usage measurement (Firebase Analytics, 1.3.3 and later)</h2>
+    <p>To measure how many people install and use the app and whether our ads lead to installs, ShiftGrid uses Firebase Analytics by Google LLC (USA). The app sends no events of its own; only what Firebase records automatically is sent: first open, session start, time in app, app and OS updates, in-app purchases made through the store (product and amount); a random app instance ID (reset when you uninstall); device brand and model, OS and app version, language and approximate location at country/city level (derived from the IP address of the connection).
+    No advertising ID (Android advertising ID, Apple IDFA) is collected, and the advertising ID permission is removed from the Android app. This data is not used for ad personalisation or to track you across other apps or websites, and is never sold. Your name, email, shifts, pay data and roster contents are never sent to Firebase. Google Ads only learns whether an ad led to an install.
+    If your phone's region is set to the <strong>EU, EEA, UK or Switzerland</strong>, or the region cannot be determined, measurement is never turned on.
+    Data is processed on Google's servers in the USA; event-level data is kept for up to 14 months under the Google Analytics retention setting. Legal basis: legitimate interest in measuring app usage and the effect of our ad spending. See <a href="https://firebase.google.com/support/privacy">Firebase privacy</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
     <h2>5. What we don't use</h2>
-    <p>No advertising networks, analytics or tracking SDKs, profiling, location, contacts or microphone access. The one-time anonymous install notice sent by versions up to 1.0.8 was stopped on November 14, 2026 and removed from version 1.1.0.</p>
+    <p>No advertising networks, advertising ID, cross-app tracking, profiling, GPS location, contacts or microphone access. From 1.3.3 the only measurement tool is Firebase Analytics (section 4a). The one-time anonymous install notice sent by versions up to 1.0.8 was stopped on November 14, 2026 and removed from version 1.1.0.</p>
 
     <h2>6. Permissions</h2>
-    <p>Camera (only when you take a roster photo), photos/files (only the single item you pick via the system picker), calendar (only if you turn on calendar sync), notifications, exact alarms and full-screen notifications (so shift alarms ring on time, even on the lock screen), run at startup, vibration and wake lock (to restore and fire alarms), internet and billing (purchase verification only).</p>
+    <p>Camera (only when you take a roster photo), photos/files (only the single item you pick via the system picker), calendar (only if you turn on calendar sync), notifications, exact alarms and full-screen notifications (so shift alarms ring on time, even on the lock screen), run at startup, vibration and wake lock (to restore and fire alarms), internet and billing (purchase verification, AI reading if you allow it and, from 1.3.3, usage measurement).</p>
 
     <h2>7. Retention and your rights</h2>
-    <p>On-device data stays until you delete it or uninstall the app. RevenueCat purchase records are kept as long as needed to verify purchases and as required by store and tax rules. You can ask for access, correction or deletion by email (include your purchase date and store order number so we can find the anonymous ID). Turkish users have the rights listed in Article 11 of Law No. 6698 (KVKK); see the Turkish text above.</p>
+    <p>On-device data stays until you delete it or uninstall the app. RevenueCat purchase records are kept as long as needed to verify purchases and as required by store and tax rules. AI read counters and the device key hash are kept as described in section 3, Firebase data as in section 4a. You can ask for access, correction or deletion by email (include your purchase date and store order number so we can find the anonymous ID). Turkish users have the rights listed in Article 11 of Law No. 6698 (KVKK); see the Turkish text above.</p>
 
     <h2>8. Children and changes</h2>
     <p>ShiftGrid is not directed at children under 13. We will update this page when our data practices change; the date above shows the latest revision.</p>
